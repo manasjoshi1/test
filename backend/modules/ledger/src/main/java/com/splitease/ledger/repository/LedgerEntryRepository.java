@@ -16,9 +16,19 @@ public interface LedgerEntryRepository extends JpaRepository<LedgerEntry, UUID> 
     
     List<LedgerEntry> findByGroupId(UUID groupId);
     
-    @Query("SELECT le FROM LedgerEntry le WHERE le.fromUserId = :userId OR le.toUserId = :userId")
+    @Query("SELECT le FROM LedgerEntry le WHERE le.fromUserId = :userId OR le.toUserId = :userId ORDER BY le.createdAt DESC")
     List<LedgerEntry> findByUserId(@Param("userId") UUID userId);
     
-    @Query("SELECT le FROM LedgerEntry le WHERE le.groupId = :groupId AND (le.fromUserId = :userId OR le.toUserId = :userId)")
+    @Query("SELECT le FROM LedgerEntry le WHERE le.groupId = :groupId AND (le.fromUserId = :userId OR le.toUserId = :userId) ORDER BY le.createdAt DESC")
     List<LedgerEntry> findByGroupIdAndUserId(@Param("groupId") UUID groupId, @Param("userId") UUID userId);
+    
+    @Query("SELECT le FROM LedgerEntry le WHERE " +
+           "((le.fromUserId = :user1 AND le.toUserId = :user2) OR (le.fromUserId = :user2 AND le.toUserId = :user1)) " +
+           "ORDER BY le.createdAt DESC")
+    List<LedgerEntry> findByUserPair(@Param("user1") UUID user1, @Param("user2") UUID user2);
+    
+    @Query("SELECT le FROM LedgerEntry le WHERE le.groupId = :groupId AND " +
+           "((le.fromUserId = :user1 AND le.toUserId = :user2) OR (le.fromUserId = :user2 AND le.toUserId = :user1)) " +
+           "ORDER BY le.createdAt DESC")
+    List<LedgerEntry> findByGroupIdAndUserPair(@Param("groupId") UUID groupId, @Param("user1") UUID user1, @Param("user2") UUID user2);
 }

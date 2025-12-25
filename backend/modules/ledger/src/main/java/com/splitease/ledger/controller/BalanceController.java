@@ -2,7 +2,9 @@ package com.splitease.ledger.controller;
 
 import com.splitease.common.dto.ApiResponse;
 import com.splitease.ledger.dto.BalanceDto;
+import com.splitease.ledger.dto.LedgerExplainDto;
 import com.splitease.ledger.dto.SimplifiedDebtDto;
+import com.splitease.ledger.service.LedgerExplainService;
 import com.splitease.ledger.service.LedgerService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -21,6 +23,7 @@ import java.util.UUID;
 public class BalanceController {
     
     private final LedgerService ledgerService;
+    private final LedgerExplainService ledgerExplainService;
     
     @GetMapping("/overall")
     @Operation(summary = "Get overall balance for current user")
@@ -45,5 +48,15 @@ public class BalanceController {
             @PathVariable UUID groupId) {
         List<SimplifiedDebtDto> debts = ledgerService.getSimplifiedDebts(groupId);
         return ResponseEntity.ok(ApiResponse.success(debts));
+    }
+    
+    @GetMapping("/explain")
+    @Operation(summary = "Explain how a balance was calculated - the ledger trail")
+    public ResponseEntity<ApiResponse<LedgerExplainDto>> explainBalance(
+            @AuthenticationPrincipal UUID userId,
+            @RequestParam(required = false) UUID groupId,
+            @RequestParam(required = false) UUID otherUserId) {
+        LedgerExplainDto explanation = ledgerExplainService.explainBalance(userId, groupId, otherUserId);
+        return ResponseEntity.ok(ApiResponse.success(explanation));
     }
 }

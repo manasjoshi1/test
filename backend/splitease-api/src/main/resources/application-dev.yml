@@ -1,0 +1,13 @@
+spring:
+  jpa:
+    show-sql: true
+
+logging:
+  level:
+    com.splitease: DEBUG
+    org.hibernate.SQL: DEBUG
+
+# Enable seed data
+app:
+  seed-data:
+    enabled: true

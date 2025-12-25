@@ -1,0 +1,13 @@
+rootProject.name = 'splitease'
+
+include 'splitease-api'
+include 'modules:common'
+include 'modules:auth'
+include 'modules:users'
+include 'modules:groups'
+include 'modules:expenses'
+include 'modules:ledger'
+include 'modules:settlements'
+include 'modules:activity'
+include 'modules:files'
+include 'modules:notifications'
